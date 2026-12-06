@@ -60,7 +60,7 @@ function loginUser(e) {
 
     localStorage.setItem("userEmail", email);
     localStorage.setItem("userRole", role);
-    window.location.href = role === "admin" ? "admin.html" : "Dashboard.html";
+    window.location.href = role === "admin" ? "admin.html" : "index.html";
 }
 
 function logoutUser(e) {
