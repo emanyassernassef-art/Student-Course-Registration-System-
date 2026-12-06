@@ -86,7 +86,7 @@ function checkAuth(requiredRole = null) {
 
     if (requiredRole === "admin" && role !== "admin") {
         alert("Access Denied: Admins only.");
-        window.location.href = "Dashboard.html";
+        window.location.href = "index.html";
         return;
     }
 
