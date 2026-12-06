@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni System - Log In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="contain-navbar">
+    <nav class="Nav-bar">
+        <h2>Uni System</h2>
+        <ul>
+            <li><a href="log.html" class="active">Login</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="login-box">
+    <h2 style="text-align:center; margin-bottom:18px; color:#103467;">Log In</h2>
+    <div id="msgBox" class="msg-box"></div>
+
+    <form onsubmit="loginUser(event)">
+        <div class="form-group">
+            <label for="role">Role</label>
+            <select id="role" class="form-control">
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" class="form-control" placeholder="student@uni.edu" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Log In</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

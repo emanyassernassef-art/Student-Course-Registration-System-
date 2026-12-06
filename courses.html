@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni System - Course List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="contain-navbar">
+    <nav class="Nav-bar">
+        <h2>Uni System</h2>
+        <ul>
+            <li class="student-only"><a href="Dashboard.html">Dashboard</a></li>
+            <li class="student-only"><a href="courses.html" class="active">Course List</a></li>
+            <li class="student-only"><a href="My-Schedule.html">My Schedule</a></li>
+            <li class="admin-only" style="display:none;"><a href="admin.html">Admin Panel</a></li>
+        </ul>
+        <div class="nav-right">
+            <span id="navUser" class="user-badge"></span>
+            <div class="LO-button">
+                <a href="log.html" onclick="logoutUser(event)">Logout</a>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>Course List & Registration</h1>
+            <p>Search courses, check section seats, and register or drop</p>
+        </div>
+    </div>
+
+    <div id="msgBox" class="msg-box"></div>
+
+    <div class="filter-bar">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search by course code, name, or instructor..." onkeyup="renderCourses()">
+        <select id="filterSelect" class="form-control" style="max-width:220px;" onchange="renderCourses()">
+            <option value="all">All Courses</option>
+            <option value="available">Available Only</option>
+            <option value="registered">My Registered</option>
+        </select>
+    </div>
+
+    <div class="grid-3" id="coursesGrid"></div>
+</div>
+
+<script src="script.js"></script>
+<script>renderCourses();</script>
+</body>
+</html>

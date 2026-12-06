@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni System - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="contain-navbar">
+    <nav class="Nav-bar">
+        <h2>Uni System</h2>
+        <ul>
+            <li class="student-only" style="display:none;"><a href="Dashboard.html">Dashboard</a></li>
+            <li class="student-only" style="display:none;"><a href="courses.html">Course List</a></li>
+            <li class="student-only" style="display:none;"><a href="My-Schedule.html">My Schedule</a></li>
+            <li class="admin-only"><a href="admin.html" class="active">Admin Panel</a></li>
+        </ul>
+        <div class="nav-right">
+            <span id="navUser" class="user-badge"></span>
+            <div class="LO-button">
+                <a href="log.html" onclick="logoutUser(event)">Logout</a>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>Admin Control Panel</h1>
+            <p>Manage courses & sections, registration periods, and credit limits</p>
+        </div>
+    </div>
+
+    <div id="msgBox" class="msg-box"></div>
+
+    <div class="admin-tabs">
+        <button type="button" class="tab-btn active" onclick="switchAdminTab('courses', this)">Courses & Sections</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('period', this)">Registration & Drop Period</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('limits', this)">Credit & Course Limits</button>
+    </div>
+
+    <!-- Tab 1: Manage Courses & Sections -->
+    <div id="tab-courses" class="tab-panel active">
+        <div class="card" style="margin-bottom:24px;">
+            <h3 style="margin-bottom:14px; color:#103467;">Add / Edit Course Section</h3>
+            <form id="courseForm" onsubmit="saveCourse(event)">
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>Course Code</label>
+                        <input type="text" id="cCode" class="form-control" placeholder="CS-401" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Section</label>
+                        <input type="text" id="cSection" class="form-control" placeholder="Sec 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Course Name</label>
+                        <input type="text" id="cName" class="form-control" placeholder="Artificial Intelligence" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Credit Hours</label>
+                        <input type="number" id="cCredits" class="form-control" min="1" max="6" value="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Instructor</label>
+                        <input type="text" id="cInstructor" class="form-control" placeholder="Dr. Ali" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Room / Lab</label>
+                        <input type="text" id="cRoom" class="form-control" placeholder="Room 101" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Day</label>
+                        <select id="cDay" class="form-control">
+                            <option value="Sunday">Sunday</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="text" id="cTime" class="form-control" placeholder="9:00 AM - 11:00 AM" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Capacity</label>
+                        <input type="number" id="cCapacity" class="form-control" min="1" value="30" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" id="saveBtn">Save Course</button>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Section</th>
+                        <th>Course Name</th>
+                        <th>Credits</th>
+                        <th>Instructor</th>
+                        <th>Schedule & Room</th>
+                        <th>Seats</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tab 2: Set Registration & Drop Period -->
+    <div id="tab-period" class="tab-panel">
+        <div class="card" style="max-width:600px;">
+            <h3 style="margin-bottom:14px; color:#103467;">Set Registration & Drop Period</h3>
+            <form onsubmit="savePeriodSettings(event)">
+                <div class="form-group">
+                    <label>Registration & Drop Status</label>
+                    <select id="setRegOpen" class="form-control">
+                        <option value="true">Open (Active)</option>
+                        <option value="false">Closed</option>
+                    </select>
+                </div>
+                <div class="grid-2" style="margin-bottom:0; gap:12px;">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" id="setRegStart" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" id="setRegEnd" class="form-control" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Period Settings</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tab 3: Set Credit & Course Limits -->
+    <div id="tab-limits" class="tab-panel">
+        <div class="card" style="max-width:600px;">
+            <h3 style="margin-bottom:14px; color:#103467;">Set Credit & Course Limits</h3>
+            <form onsubmit="saveLimitSettings(event)">
+                <div class="form-group">
+                    <label>Max Credit Hours per Semester</label>
+                    <input type="number" id="setMaxCredits" class="form-control" min="3" max="30" required>
+                </div>
+                <div class="form-group">
+                    <label>Max Registered Courses</label>
+                    <input type="number" id="setMaxCourses" class="form-control" min="1" max="12" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Limits</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>renderAdmin();</script>
+</body>
+</html>

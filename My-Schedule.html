@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni System - My Schedule</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="contain-navbar">
+    <nav class="Nav-bar">
+        <h2>Uni System</h2>
+        <ul>
+            <li class="student-only"><a href="Dashboard.html">Dashboard</a></li>
+            <li class="student-only"><a href="courses.html">Course List</a></li>
+            <li class="student-only"><a href="My-Schedule.html" class="active">My Schedule</a></li>
+            <li class="admin-only" style="display:none;"><a href="admin.html">Admin Panel</a></li>
+        </ul>
+        <div class="nav-right">
+            <span id="navUser" class="user-badge"></span>
+            <div class="LO-button">
+                <a href="log.html" onclick="logoutUser(event)">Logout</a>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>My Weekly Schedule</h1>
+            <p id="scheduleSummary">Loading schedule...</p>
+        </div>
+    </div>
+
+    <div id="msgBox" class="msg-box"></div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Course & Section</th>
+                    <th>Course Name</th>
+                    <th>Credits</th>
+                    <th>Room</th>
+                    <th>Instructor</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>renderSchedule();</script>
+</body>
+</html>
